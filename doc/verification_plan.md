@@ -40,7 +40,10 @@ environment), tests in `testcase/` selected with `+TESTNAME`.
 | VP_19 | IRQ FRAME_ERR / OVERRUN | Trigger each, then W1C | `irq` 1 then 0 | irq_test |
 | VP_20 | Full duplex | Random mix of TX and RX, ~10 % bad frames | Scoreboard clean | random_test |
 | VP_21 | Baud tolerance | Sender bit time +3.5 % and −3.5 %, data 0x00, 0xFF and random | Every byte received | baud_tol_test |
-| VP_22 | Checker strength | 8 injected RTL bugs (`make bugs`) | Every bug makes at least one test fail | all |
+| VP_22 | Checker strength | 10 injected RTL bugs (`make bugs`) | Every bug makes at least one test fail | all |
+| VP_23 | RX glitch | `uart_rxd` low for 1/4 bit, then a normal frame | No byte, no FRAME_ERR; next frame received | corner_test |
+| VP_24 | FIFO push + pop together | TX write at the pop cycle, RXDATA read at the push cycle (swept ±10 cycles × every tick phase) | No byte lost or duplicated, FIFO empty after each pair | corner_test |
+| VP_25 | Code coverage | `make cov` over all tests | Every hole either covered or explained (see README) | all |
 
 ## Not covered yet
 
@@ -48,4 +51,4 @@ environment), tests in `testcase/` selected with `+TESTNAME`.
 | --- | --- |
 | Changing BAUD_DIV during a frame | Spec says change only while idle; add a test if the rule is relaxed |
 | Event and W1C in the same cycle | Needs cycle-exact stimulus; candidate for an assertion |
-| Code coverage | Not measured yet; try `vlog +cover` on the course server |
+| Reset in the middle of a frame | Testbench resets only at time 0 (shows as an uncovered FSM transition) |
