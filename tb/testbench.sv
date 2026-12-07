@@ -45,9 +45,11 @@ module testbench;
   irq_test       t_irq;
   random_test    t_random;
   baud_tol_test  t_baud_tol;
+  corner_test    t_corner;
 
   string names[$] = {"reg_test", "tx_test", "rx_test", "loopback_test", "baud_test",
-                     "frame_err_test", "overrun_test", "irq_test", "random_test", "baud_tol_test"};
+                     "frame_err_test", "overrun_test", "irq_test", "random_test", "baud_tol_test",
+                     "corner_test"};
 
   initial begin
     string testname;
@@ -69,6 +71,7 @@ module testbench;
       "irq_test":       begin t_irq       = new(vif); test = t_irq;       end
       "random_test":    begin t_random    = new(vif); test = t_random;    end
       "baud_tol_test":  begin t_baud_tol  = new(vif); test = t_baud_tol;  end
+      "corner_test":    begin t_corner    = new(vif); test = t_corner;    end
       default: $fatal(1, "Unknown test %s", testname);
     endcase
 

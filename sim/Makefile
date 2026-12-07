@@ -12,9 +12,10 @@ SEED         ?= 1
 LOG          ?= $(TESTNAME).log
 DEFINES      ?=
 NSEED        ?= 10
-TESTS         = reg_test tx_test rx_test loopback_test baud_test frame_err_test overrun_test irq_test random_test baud_tol_test
+TESTS         = reg_test tx_test rx_test loopback_test baud_test frame_err_test overrun_test irq_test random_test baud_tol_test corner_test
 BUGS          = BUG_TX_MSB_FIRST BUG_RX_EARLY_SAMPLE BUG_NO_FRAME_ERR BUG_FIFO_FULL_EARLY \
-                BUG_BAUD_OFF_BY_ONE BUG_NO_OVERRUN BUG_NO_RX_EMPTY_ERR BUG_IRQ_NO_MASK
+                BUG_BAUD_OFF_BY_ONE BUG_NO_OVERRUN BUG_NO_RX_EMPTY_ERR BUG_IRQ_NO_MASK \
+                BUG_FIFO_RW_SAME_CYCLE BUG_RX_NO_GLITCH_FILTER
 
 #==============================
 all: build run
@@ -60,13 +61,27 @@ bugs:
 	  else echo "MISSED  $$b" | tee -a bugs.log; fi; \
 	done
 	@$(MAKE) --no-print-directory build > /dev/null 2>&1
+# code coverage: RTL compiled with +cover, every test saves a UCDB, merged report in cov_report.txt
+cov:
+	@rm -rf cov_work cov_ucdb; mkdir -p cov_ucdb
+	vlib cov_work > /dev/null
+	vlog -work cov_work -sv +cover=bcesf -f rtl.f | tee compile_cov.log
+	vlog -work cov_work -sv -f tb.f | tee -a compile_cov.log
+	@for t in $(TESTS); do \
+	  vsim -c -lib cov_work -coverage $(TB_NAME) -sv_seed $(SEED) +$$t \
+	    -do "coverage save -onexit cov_ucdb/$$t.ucdb; run -all; quit -f" > cov_ucdb/$$t.log 2>&1; \
+	  echo "ran $$t"; \
+	done
+	vcover merge -out cov_ucdb/merged.ucdb cov_ucdb/*_test.ucdb > /dev/null
+	vcover report -summary cov_ucdb/merged.ucdb | tee cov_report.txt
+	vcover report -details -zeros cov_ucdb/merged.ucdb > cov_holes.txt
 clean:
 	rm -rf work
 	rm -rf vsim.dbg
 	rm -rf *.ini
 	rm -rf *.log
 	rm -rf *.wlf
-	rm -rf transcript seed_logs bug_logs
+	rm -rf transcript seed_logs bug_logs cov_work cov_ucdb cov_*.txt
 help:
 	@echo ""
 	@echo "****************************************************"
@@ -76,6 +91,7 @@ help:
 	@echo "** make regress: run all tests, result in regress.log"
 	@echo "** make seeds  : all tests x NSEED seeds, result in seeds.log"
 	@echo "** make bugs   : bug-injection campaign, result in bugs.log"
+	@echo "** make cov    : code coverage of all tests, cov_report.txt"
 	@echo "** make wave   : open waveform"
 	@echo "** make clean  : clean all compiled data"
 	@echo "** example     : make run TESTNAME=random_test SEED=7 RUNARG=+NUM_PKT=300"

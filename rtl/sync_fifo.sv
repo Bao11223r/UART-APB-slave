@@ -35,8 +35,13 @@ module sync_fifo #(
     end else begin
       if (do_wr) wptr <= wptr + 1'b1;
       if (do_rd) rptr <= rptr + 1'b1;
+`ifdef BUG_FIFO_RW_SAME_CYCLE
+      if (do_wr)      count <= count + 1'b1;   // injected bug: push+pop in one cycle counts as push
+      else if (do_rd) count <= count - 1'b1;
+`else
       if (do_wr && !do_rd)      count <= count + 1'b1;
       else if (do_rd && !do_wr) count <= count - 1'b1;
+`endif
     end
   end
 

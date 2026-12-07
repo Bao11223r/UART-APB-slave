@@ -13,4 +13,5 @@ package test_pkg;
   `include "irq_test.sv"
   `include "random_test.sv"
   `include "baud_tol_test.sv"
+  `include "corner_test.sv"
 endpackage

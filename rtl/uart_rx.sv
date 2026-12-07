@@ -64,7 +64,11 @@ module uart_rx (
 `endif
             tcnt <= '0;
             bidx <= '0;
+`ifdef BUG_RX_NO_GLITCH_FILTER
+            state <= DATA;                  // injected bug: start bit not re-checked
+`else
             state <= rx_sync ? IDLE : DATA; // high again -> it was a glitch
+`endif
           end else tcnt <= tcnt + 4'd1;
         end
         DATA: if (tick) begin

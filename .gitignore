@@ -13,3 +13,6 @@ sim/*.wlf
 sim/*.ini
 sim/vsim.dbg
 sim/transcript
+sim/cov_work/
+sim/cov_ucdb/
+sim/cov_*.txt
