@@ -12,7 +12,7 @@ SEED         ?= 1
 LOG          ?= $(TESTNAME).log
 DEFINES      ?=
 NSEED        ?= 10
-TESTS         = reg_test tx_test rx_test loopback_test baud_test frame_err_test overrun_test irq_test random_test
+TESTS         = reg_test tx_test rx_test loopback_test baud_test frame_err_test overrun_test irq_test random_test baud_tol_test
 BUGS          = BUG_TX_MSB_FIRST BUG_RX_EARLY_SAMPLE BUG_NO_FRAME_ERR BUG_FIFO_FULL_EARLY \
                 BUG_BAUD_OFF_BY_ONE BUG_NO_OVERRUN BUG_NO_RX_EMPTY_ERR BUG_IRQ_NO_MASK
 

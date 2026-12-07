@@ -10,6 +10,7 @@ class driver;
   int               bit_cycles;    // clock cycles per UART bit = 16 * (BAUD_DIV + 1)
   bit               auto_read;     // read RXDATA after each RX frame
   bit               busy;
+  int               skew_ppt;      // sender baud error in 1/1000: +35 = bits 3.5 % longer
 
   function new(virtual uart_if vif, mailbox #(packet) s2d_mb);
     this.vif      = vif;
@@ -18,6 +19,7 @@ class driver;
     bit_cycles    = 16 * (26 + 1);
     auto_read     = 1'b1;
     busy          = 1'b0;
+    skew_ppt      = 0;
   endfunction
 
   // idle values, called before reset is released
@@ -69,17 +71,19 @@ class driver;
 
   // ---------------- serial line ----------------
   task send_serial(bit [7:0] data, bit bad_stop = 1'b0);
+    int bc;
+    bc = bit_cycles * (1000 + skew_ppt) / 1000;        // bit time of the (imperfect) sender
     @(posedge vif.clk);
     vif.uart_rxd <= 1'b0;                              // start bit
-    repeat (bit_cycles) @(posedge vif.clk);
+    repeat (bc) @(posedge vif.clk);
     for (int i = 0; i < 8; i++) begin                  // data, LSB first
       vif.uart_rxd <= data[i];
-      repeat (bit_cycles) @(posedge vif.clk);
+      repeat (bc) @(posedge vif.clk);
     end
     vif.uart_rxd <= bad_stop ? 1'b0 : 1'b1;            // stop bit
-    repeat (bit_cycles) @(posedge vif.clk);
+    repeat (bc) @(posedge vif.clk);
     vif.uart_rxd <= 1'b1;                              // one idle bit
-    repeat (bit_cycles) @(posedge vif.clk);
+    repeat (bc) @(posedge vif.clk);
   endtask
 
   // wait until STATUS[3] RX_EMPTY = 0, then read RXDATA

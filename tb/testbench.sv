@@ -44,9 +44,10 @@ module testbench;
   overrun_test   t_overrun;
   irq_test       t_irq;
   random_test    t_random;
+  baud_tol_test  t_baud_tol;
 
   string names[$] = {"reg_test", "tx_test", "rx_test", "loopback_test", "baud_test",
-                     "frame_err_test", "overrun_test", "irq_test", "random_test"};
+                     "frame_err_test", "overrun_test", "irq_test", "random_test", "baud_tol_test"};
 
   initial begin
     string testname;
@@ -67,6 +68,7 @@ module testbench;
       "overrun_test":   begin t_overrun   = new(vif); test = t_overrun;   end
       "irq_test":       begin t_irq       = new(vif); test = t_irq;       end
       "random_test":    begin t_random    = new(vif); test = t_random;    end
+      "baud_tol_test":  begin t_baud_tol  = new(vif); test = t_baud_tol;  end
       default: $fatal(1, "Unknown test %s", testname);
     endcase
 
