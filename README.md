@@ -64,19 +64,21 @@ same time.
 The full list of cases with expected results is in
 [doc/verification_plan.md](doc/verification_plan.md).
 
-## Running (QuestaSim / ModelSim)
+## Running (QuestaSim)
 
 ```sh
 cd sim
-make build                        # compile once
-make run TESTNAME=tx_test         # run a test without recompiling
-make run TESTNAME=random_test SEED=7 PLUSARGS=+NUM_PKT=300
-make regress                      # every test, PASS/FAIL list in log/summary.txt
-make regress COV=1 && make cov_report
+make build                                  # vlib/vmap + vlog -f compile.f
+make run TESTNAME=tx_test                   # vsim -c ... +tx_test, log in tx_test.log
+make run TESTNAME=random_test RUNARG=+NUM_PKT=300
+make regress                                # every test, PASS/FAIL list in regress.log
+make wave                                   # open vsim.wlf
+make help
 ```
 
-Logs go to `sim/log/<test>.log`. A run ends with `TEST PASSED` or `TEST FAILED`, plus the
-scoreboard counts and functional coverage.
+`sim/compile.f` includes `rtl.f` (design files) and `tb.f` (testbench and test files).
+A run ends with `TEST PASSED` or `TEST FAILED`, plus the scoreboard counts and functional
+coverage.
 
 ## Repository layout
 
@@ -84,7 +86,7 @@ scoreboard counts and functional coverage.
 rtl/        apb_uart_top, apb_uart_regs, uart_baud_gen, uart_tx, uart_rx, sync_fifo
 tb/         uart_if, packet, stimulus, driver, monitor, scoreboard, environment, uart_pkg, testbench
 testcase/   base_test, the nine tests, test_pkg
-sim/        Makefile, tb.f
+sim/        Makefile, compile.f, rtl.f, tb.f
 doc/        spec, verification plan, figures (img/gen_diagrams.py regenerates them)
 ```
 
