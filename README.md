@@ -60,6 +60,7 @@ same time.
 | `overrun_test` | 18 bytes into a 16-byte FIFO: first 16 kept, overrun flag |
 | `irq_test` | Each interrupt source, masked and unmasked |
 | `random_test` | Full-duplex random traffic with occasional framing errors |
+| `baud_tol_test` | Far-end UART 3.5 % slow and 3.5 % fast; receiver must still sample correctly |
 
 The full list of cases with expected results is in
 [doc/verification_plan.md](doc/verification_plan.md).
@@ -72,6 +73,8 @@ make build                                  # vlib/vmap + vlog -f compile.f
 make run TESTNAME=tx_test                   # vsim -c ... +tx_test, log in tx_test.log
 make run TESTNAME=random_test RUNARG=+NUM_PKT=300
 make regress                                # every test, PASS/FAIL list in regress.log
+make seeds NSEED=10                         # every test x 10 seeds, result in seeds.log
+make bugs                                   # bug-injection campaign, result in bugs.log
 make wave                                   # open vsim.wlf
 make help
 ```
@@ -92,8 +95,9 @@ doc/        spec, verification plan, figures (img/gen_diagrams.py regenerates th
 
 ## Results
 
-QuestaSim (Intel Starter edition) on the course server, seed 1, `make regress`.
-Compile: 0 errors, 0 warnings.
+All runs: QuestaSim (Intel Starter edition) on the course server. Compile: 0 errors, 0 warnings.
+
+### Regression (seed 1, `make regress`)
 
 | Test | Result | Checks | Notes |
 | --- | --- | --- | --- |
@@ -106,13 +110,35 @@ Compile: 0 errors, 0 warnings.
 | overrun_test | PASS | 27 | |
 | irq_test | PASS | 41 | |
 | random_test | PASS | 100 | 2 bad-stop frames correctly dropped |
+| baud_tol_test | PASS | 26 | far-end UART at +3.5 % and −3.5 % |
 
-Data-pattern coverage: every bin for both directions is hit across the suite
-(tx_test and rx_test reach 50 % each, one direction per test).
+### Multiple seeds (`make seeds`, seeds 1–10)
 
-The testbench avoids `randomize()`, `constraint` and `covergroup` because the
-Starter edition has no verification license; random data comes from `$urandom_range`
-and coverage is counted in the scoreboard.
+90 runs (the first nine tests × 10 seeds): **90 PASS, 0 FAIL**.
 
-Next: run more seeds, measure code coverage, and inject bugs into the RTL to confirm the
-checkers catch them.
+### Bug injection (`make bugs`)
+
+Each bug is compiled in with `+define+BUG_...`. A bug is caught when at least one test fails.
+
+| Bug | What is wrong | Caught by |
+| --- | --- | --- |
+| `BUG_TX_MSB_FIRST` | transmitter sends MSB first | reg, tx, loopback, baud, random |
+| `BUG_RX_EARLY_SAMPLE` | receiver samples at 1/4 of each bit instead of the middle | **baud_tol_test** (24 errors) |
+| `BUG_NO_FRAME_ERR` | stop bit never checked | frame_err, irq, random |
+| `BUG_FIFO_FULL_EARLY` | FIFO reports full at 15 entries | reg, overrun, irq |
+| `BUG_BAUD_OFF_BY_ONE` | baud tick period is BAUD_DIV instead of BAUD_DIV + 1 | tx, rx, baud, frame_err, overrun, irq, random |
+| `BUG_NO_OVERRUN` | lost byte not flagged | overrun, irq |
+| `BUG_NO_RX_EMPTY_ERR` | no PSLVERR on an empty RX read | reg |
+| `BUG_IRQ_NO_MASK` | INT_EN ignored | irq |
+
+**8 / 8 caught.** The first campaign caught 7. `BUG_RX_EARLY_SAMPLE` slipped through
+because the driver sent bits with perfect timing: sampling at a quarter bit still lands
+inside the right bit. That led to `baud_tol_test`, where the far-end UART runs 3.5 % slow
+and then 3.5 % fast, as real oscillators do. A centred sampler keeps about ±4.5 % of margin
+over a frame and passes. The early sampler drifts into the neighbouring bit and fails.
+
+Data-pattern coverage: every bin for both directions is hit across the suite.
+
+The testbench avoids `randomize()`, `constraint` and `covergroup` because the Starter
+edition has no verification license: random data comes from `$urandom_range` and coverage
+is counted in the scoreboard.

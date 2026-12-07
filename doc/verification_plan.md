@@ -39,6 +39,8 @@ environment), tests in `testcase/` selected with `+TESTNAME`.
 | VP_18 | IRQ RX_AVAIL | Enable, receive one byte, read it | `irq` 1 then 0 | irq_test |
 | VP_19 | IRQ FRAME_ERR / OVERRUN | Trigger each, then W1C | `irq` 1 then 0 | irq_test |
 | VP_20 | Full duplex | Random mix of TX and RX, ~10 % bad frames | Scoreboard clean | random_test |
+| VP_21 | Baud tolerance | Sender bit time +3.5 % and −3.5 %, data 0x00, 0xFF and random | Every byte received | baud_tol_test |
+| VP_22 | Checker strength | 8 injected RTL bugs (`make bugs`) | Every bug makes at least one test fail | all |
 
 ## Not covered yet
 
@@ -46,5 +48,4 @@ environment), tests in `testcase/` selected with `+TESTNAME`.
 | --- | --- |
 | Changing BAUD_DIV during a frame | Spec says change only while idle; add a test if the rule is relaxed |
 | Event and W1C in the same cycle | Needs cycle-exact stimulus; candidate for an assertion |
-| Baud-rate tolerance (sender ±3 %) | Driver uses the exact bit time; add a skew knob to `send_serial` |
-| Code coverage | Run with `make regress COV=1` and record the numbers here |
+| Code coverage | Not available in the Starter edition on the course server |
