@@ -5,3 +5,11 @@ sim/transcript
 sim/*.wlf
 *.vcd
 __pycache__/
+sim/seed_logs/
+sim/bug_logs/
+sim/work/
+sim/*.log
+sim/*.wlf
+sim/*.ini
+sim/vsim.dbg
+sim/transcript

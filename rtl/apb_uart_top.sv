@@ -77,7 +77,11 @@ module apb_uart_top (
 
   // a good byte goes into the RX FIFO; when the FIFO is full it is lost (overrun)
   assign rx_push       = rx_valid && !rx_ferr && !rx_full;
+`ifdef BUG_NO_OVERRUN
+  assign evt_overrun   = 1'b0;                          // injected bug: lost byte not flagged
+`else
   assign evt_overrun   = rx_valid && !rx_ferr &&  rx_full;
+`endif
   assign evt_frame_err = rx_valid &&  rx_ferr;
 
   sync_fifo #(.WIDTH(8), .DEPTH(16)) u_rx_fifo (

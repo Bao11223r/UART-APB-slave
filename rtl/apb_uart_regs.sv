@@ -73,9 +73,14 @@ module apb_uart_regs (
   end
 
   // error response: unknown address, write into a full TX FIFO, read of an empty RX FIFO
+`ifdef BUG_NO_RX_EMPTY_ERR
+  assign pslverr = access && (!addr_ok                  // injected bug: empty read not flagged
+                              || (wr && (paddr == A_TXDATA) && tx_full));
+`else
   assign pslverr = access && (!addr_ok
                               || (wr && (paddr == A_TXDATA) && tx_full)
                               || (rd && (paddr == A_RXDATA) && rx_empty));
+`endif
 
   // FIFO access
   assign tx_push  = wr && (paddr == A_TXDATA) && !tx_full;
@@ -110,7 +115,11 @@ module apb_uart_regs (
   end
 
   assign int_status = {st_frame_err, st_overrun, !rx_empty, tx_empty};
+`ifdef BUG_IRQ_NO_MASK
+  assign irq        = |int_status;                      // injected bug: INT_EN ignored
+`else
   assign irq        = |(int_status & int_en);
+`endif
 
   // read data
   always_comb begin

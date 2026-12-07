@@ -44,7 +44,11 @@ module uart_tx (
             tcnt  <= '0;
             bidx  <= '0;
             state <= DATA;
+`ifdef BUG_TX_MSB_FIRST
+            txd   <= shreg[7];                // injected bug: MSB first
+`else
             txd   <= shreg[0];
+`endif
           end else tcnt <= tcnt + 4'd1;
         end
         DATA: if (tick) begin
@@ -55,8 +59,13 @@ module uart_tx (
               txd   <= 1'b1;                // stop bit
             end else begin
               bidx  <= bidx + 3'd1;
+`ifdef BUG_TX_MSB_FIRST
+              shreg <= shreg << 1;
+              txd   <= shreg[6];
+`else
               shreg <= shreg >> 1;
               txd   <= shreg[1];
+`endif
             end
           end else tcnt <= tcnt + 4'd1;
         end

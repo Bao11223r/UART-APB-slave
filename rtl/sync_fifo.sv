@@ -45,6 +45,10 @@ module sync_fifo #(
   end
 
   assign rdata = mem[rptr];
+`ifdef BUG_FIFO_FULL_EARLY
+  assign full  = (count == DEPTH - 1);      // injected bug: one entry lost
+`else
   assign full  = (count == DEPTH);
+`endif
   assign empty = (count == 0);
 endmodule

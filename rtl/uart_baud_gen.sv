@@ -14,7 +14,11 @@ module uart_baud_gen (
   logic [15:0] cnt;
 
   // ">=" instead of "==" so a smaller divisor written on the fly takes effect at once
+`ifdef BUG_BAUD_OFF_BY_ONE
+  assign tick = (cnt + 16'd1 >= baud_div);  // injected bug: period = BAUD_DIV
+`else
   assign tick = (cnt >= baud_div);
+`endif
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n)    cnt <= '0;

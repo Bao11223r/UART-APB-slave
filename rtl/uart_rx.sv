@@ -57,7 +57,11 @@ module uart_rx (
           end
         end
         START: if (tick) begin
+`ifdef BUG_RX_EARLY_SAMPLE
+          if (tcnt == 4'd3) begin          // injected bug: samples at 1/4 of each bit
+`else
           if (tcnt == 4'd7) begin          // middle of the start bit
+`endif
             tcnt <= '0;
             bidx <= '0;
             state <= rx_sync ? IDLE : DATA; // high again -> it was a glitch
@@ -75,7 +79,11 @@ module uart_rx (
           if (tcnt == 4'd15) begin         // middle of the stop bit
             tcnt      <= '0;
             valid     <= 1'b1;
+`ifdef BUG_NO_FRAME_ERR
+            frame_err <= 1'b0;             // injected bug: stop bit never checked
+`else
             frame_err <= !rx_sync;
+`endif
             state     <= IDLE;
           end else tcnt <= tcnt + 4'd1;
         end
