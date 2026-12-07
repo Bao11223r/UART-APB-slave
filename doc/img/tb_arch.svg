@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 520" width="1060" height="520" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="testbench architecture">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker><marker id="q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1060" height="520" fill="#ffffff"/>
+<text x="530" y="34" font-size="18" font-weight="700" text-anchor="middle" fill="#0f172a">Testbench architecture (class-based, mailbox connected)</text>
+<rect x="20" y="56" width="1020" height="330" rx="8" fill="#fafafa" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="36" y="78" font-size="12.5" font-weight="700" text-anchor="start" fill="#475569">testbench (module)  →  test (base_test + 9 child tests, chosen by +TESTNAME)</text>
+<rect x="40" y="92" width="980" height="280" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1"/>
+<text x="56" y="112" font-size="12.5" font-weight="700" text-anchor="start" fill="#475569">environment</text>
+<rect x="70" y="130" width="170" height="70" rx="8" fill="#fce7f3" stroke="#334155" stroke-width="1.4"/>
+<text x="155.0" y="150" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">stimulus</text>
+<text x="155.0" y="168" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">send_tx / send_rx</text>
+<text x="155.0" y="184" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">gen_tx / gen_rx / gen_random</text>
+<rect x="330" y="130" width="190" height="70" rx="8" fill="#e0f2fe" stroke="#334155" stroke-width="1.4"/>
+<text x="425.0" y="150" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">driver</text>
+<text x="425.0" y="168" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">TX: APB write TXDATA</text>
+<text x="425.0" y="184" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">RX: bit-bang uart_rxd + read</text>
+<rect x="610" y="130" width="190" height="70" rx="8" fill="#dcfce7" stroke="#334155" stroke-width="1.4"/>
+<text x="705.0" y="150" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">monitor</text>
+<text x="705.0" y="168" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">decode uart_txd frames</text>
+<text x="705.0" y="184" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">catch APB reads of RXDATA</text>
+<rect x="610" y="260" width="190" height="80" rx="8" fill="#fef3c7" stroke="#334155" stroke-width="1.4"/>
+<text x="705.0" y="280" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">scoreboard</text>
+<text x="705.0" y="298" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">TX / RX queues, in order</text>
+<text x="705.0" y="314" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">bad-stop frames must drop</text>
+<text x="705.0" y="330" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">check() + covergroup</text>
+<path d="M240 165 L330 165" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="285" y="157" font-size="11" font-weight="700" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">s2d_mb</text>
+<path d="M155 200 L155 300 L610 300" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="380" y="292" font-size="11" font-weight="700" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">s2s_mb (expected)</text>
+<path d="M705 200 L705 260" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="713" y="236" font-size="11" font-weight="700" text-anchor="start" fill="#475569" font-family="Menlo, Consolas, monospace">m2s_mb (actual)</text>
+<rect x="860" y="150" width="140" height="60" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="930.0" y="170" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">test tasks</text>
+<text x="930.0" y="188" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">write_reg / check_reg</text>
+<text x="930.0" y="204" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">expect_tx / expect_rx</text>
+<path d="M860 180 L800 180" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#q)" stroke-dasharray="5 4"/>
+<rect x="330" y="430" width="470" height="60" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="565" y="466" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">uart_if  →  DUT apb_uart_top</text>
+<path d="M425 200 L425 430" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="433" y="420" font-size="11" font-weight="600" text-anchor="start" fill="#475569">APB + uart_rxd</text>
+<path d="M760 430 L760 200" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="768" y="420" font-size="11" font-weight="600" text-anchor="start" fill="#475569">uart_txd + APB</text>
+</svg>

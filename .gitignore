@@ -1,0 +1,7 @@
+sim/work/
+sim/log/
+sim/cov/
+sim/transcript
+sim/*.wlf
+*.vcd
+__pycache__/

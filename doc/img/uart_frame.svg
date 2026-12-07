@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 300" width="1060" height="300" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="UART 8N1 frame">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker><marker id="q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1060" height="300" fill="#ffffff"/>
+<text x="530" y="32" font-size="17" font-weight="700" text-anchor="middle" fill="#0f172a">8N1 frame on uart_txd / uart_rxd (LSB first) and RX sampling</text>
+<path d="M80 90 L160 90 L160 140 L240 140 L240 90 L320 90 L320 140 L400 140 L400 90 L480 90 L480 90 L560 90 L560 140 L640 140 L640 140 L720 140 L720 90 L800 90 L800 140 L880 140 L880 90 L960 90" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M80 70 L80 160" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="120.0" y="66" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">idle</text>
+<path d="M160 70 L160 160" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="200.0" y="66" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">start</text>
+<circle cx="200.0" cy="140" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<path d="M240 70 L240 160" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="280.0" y="66" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">D0</text>
+<text x="280.0" y="178" font-size="12" font-weight="600" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">1</text>
+<circle cx="280.0" cy="90" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<path d="M320 70 L320 160" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="360.0" y="66" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">D1</text>
+<text x="360.0" y="178" font-size="12" font-weight="600" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">0</text>
+<circle cx="360.0" cy="140" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<path d="M400 70 L400 160" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="440.0" y="66" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">D2</text>
+<text x="440.0" y="178" font-size="12" font-weight="600" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">1</text>
+<circle cx="440.0" cy="90" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<path d="M480 70 L480 160" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="520.0" y="66" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">D3</text>
+<text x="520.0" y="178" font-size="12" font-weight="600" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">1</text>
+<circle cx="520.0" cy="90" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<path d="M560 70 L560 160" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="600.0" y="66" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">D4</text>
+<text x="600.0" y="178" font-size="12" font-weight="600" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">0</text>
+<circle cx="600.0" cy="140" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<path d="M640 70 L640 160" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="680.0" y="66" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">D5</text>
+<text x="680.0" y="178" font-size="12" font-weight="600" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">0</text>
+<circle cx="680.0" cy="140" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<path d="M720 70 L720 160" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="760.0" y="66" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">D6</text>
+<text x="760.0" y="178" font-size="12" font-weight="600" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">1</text>
+<circle cx="760.0" cy="90" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<path d="M800 70 L800 160" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="840.0" y="66" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">D7</text>
+<text x="840.0" y="178" font-size="12" font-weight="600" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">0</text>
+<circle cx="840.0" cy="140" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<path d="M880 70 L880 160" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="920.0" y="66" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">stop</text>
+<circle cx="920.0" cy="90" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="968" y="120" font-size="1" font-weight="400" text-anchor="start" fill="#0f172a"></text>
+<text x="530" y="210" font-size="12" font-weight="400" text-anchor="middle" fill="#475569">data = 8'h4D, sent LSB first. One bit = 16 ticks = 16 × (BAUD_DIV + 1) clock cycles.</text>
+<text x="530" y="232" font-size="12" font-weight="400" text-anchor="middle" fill="#475569">● sample point: start bit re-checked after 8 ticks, then every 16 ticks (middle of each bit).</text>
+<text x="530" y="254" font-size="12" font-weight="400" text-anchor="middle" fill="#475569">Stop bit sampled as 0 → FRAME_ERR, byte dropped.  RX FIFO full when a byte completes → RX_OVERRUN, byte dropped.</text>
+</svg>
