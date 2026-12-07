@@ -13,7 +13,7 @@ environment), tests in `testcase/` selected with `+TESTNAME`.
 | Scoreboard, RX queue | Every good frame on `uart_rxd` must be read back from RXDATA, in order. Bad-stop frames must never be read |
 | `scoreboard.check()` | Register values, PSLVERR and `irq` in the directed tests |
 | `uart_if` assertions | APB: SETUP followed by ACCESS, PENABLE only with PSEL |
-| Covergroup | Direction × data (0x00, 0xFF, 0x55/0xAA, low, high) |
+| Coverage bins (scoreboard) | Direction × data (0x00, 0xFF, 0x55/0xAA, low, high); plain counters, so no verification license is needed |
 
 ## Test cases
 

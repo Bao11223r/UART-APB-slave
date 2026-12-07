@@ -45,10 +45,11 @@ module testbench;
   irq_test       t_irq;
   random_test    t_random;
 
+  string names[$] = {"reg_test", "tx_test", "rx_test", "loopback_test", "baud_test",
+                     "frame_err_test", "overrun_test", "irq_test", "random_test"};
+
   initial begin
     string testname;
-    string names[$] = {"reg_test", "tx_test", "rx_test", "loopback_test", "baud_test",
-                       "frame_err_test", "overrun_test", "irq_test", "random_test"};
 
     if (!$value$plusargs("TESTNAME=%s", testname)) begin
       testname = "tx_test";

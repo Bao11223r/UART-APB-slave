@@ -190,7 +190,7 @@ def tb_arch():
     s.box(70, 130, 170, 70, "stimulus", ["send_tx / send_rx", "gen_tx / gen_rx / gen_random"], C_TB, lsize=10.5)
     s.box(330, 130, 190, 70, "driver", ["TX: APB write TXDATA", "RX: bit-bang uart_rxd + read"], C_IN, lsize=10.5)
     s.box(610, 130, 190, 70, "monitor", ["decode uart_txd frames", "catch APB reads of RXDATA"], C_EG, lsize=10.5)
-    s.box(610, 260, 190, 80, "scoreboard", ["TX / RX queues, in order", "bad-stop frames must drop", "check() + covergroup"], C_ENG, lsize=10.5)
+    s.box(610, 260, 190, 80, "scoreboard", ["TX / RX queues, in order", "bad-stop frames must drop", "check() + coverage bins"], C_ENG, lsize=10.5)
     s.line([(240, 165), (330, 165)]); s.text(285, 157, "s2d_mb", 11, 700, "middle", QUIET, mono=True)
     s.line([(155, 200), (155, 300), (610, 300)]); s.text(380, 292, "s2s_mb (expected)", 11, 700, "middle", QUIET, mono=True)
     s.line([(705, 200), (705, 260)]); s.text(713, 236, "m2s_mb (actual)", 11, 700, "start", QUIET, mono=True)

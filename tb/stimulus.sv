@@ -29,26 +29,27 @@ class stimulus;
 
   task gen_tx(int num_pkt);
     repeat (num_pkt) begin
-      packet pkt = new(packet::TX);
-      if (!pkt.randomize() with { dir == packet::TX; }) $fatal(1, "[stimulus] randomize failed");
+      packet pkt = new();
+      pkt.make_random(packet::TX);
       send_packet(pkt);
     end
   endtask
 
+  // allow_bad_stop = 1: about 10 % of the frames get a bad stop bit
   task gen_rx(int num_pkt, bit allow_bad_stop = 1'b0);
     repeat (num_pkt) begin
-      packet pkt = new(packet::RX);
-      if (!pkt.randomize() with { dir == packet::RX; (!allow_bad_stop) -> bad_stop == 1'b0; })
-        $fatal(1, "[stimulus] randomize failed");
+      packet pkt = new();
+      pkt.make_random(packet::RX, allow_bad_stop ? 10 : 0);
       send_packet(pkt);
     end
   endtask
 
-  // random mix of TX and RX bytes
+  // random mix of TX and RX bytes (RX with ~10 % bad stop bits)
   task gen_random(int num_pkt);
     repeat (num_pkt) begin
       packet pkt = new();
-      if (!pkt.randomize()) $fatal(1, "[stimulus] randomize failed");
+      if ($urandom_range(1)) pkt.make_random(packet::TX);
+      else                   pkt.make_random(packet::RX, 10);
       send_packet(pkt);
     end
   endtask
