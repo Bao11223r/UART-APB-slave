@@ -90,7 +90,29 @@ sim/        Makefile, compile.f, rtl.f, tb.f
 doc/        spec, verification plan, figures (img/gen_diagrams.py regenerates them)
 ```
 
-## Status
+## Results
 
-RTL, testbench, tests and documents are complete. Simulation results and coverage numbers
-will be added here after the first regression run.
+QuestaSim (Intel Starter edition) on the course server, seed 1, `make regress`.
+Compile: 0 errors, 0 warnings.
+
+| Test | Result | Checks | Notes |
+| --- | --- | --- | --- |
+| reg_test | PASS | 74 | |
+| tx_test | PASS | 46 | |
+| rx_test | PASS | 46 | |
+| loopback_test | PASS | 30 | |
+| baud_test | PASS | 46 | BAUD_DIV 0, 1, 7, 26 |
+| frame_err_test | PASS | 30 | 2 bad-stop frames correctly dropped |
+| overrun_test | PASS | 27 | |
+| irq_test | PASS | 41 | |
+| random_test | PASS | 100 | 2 bad-stop frames correctly dropped |
+
+Data-pattern coverage: every bin for both directions is hit across the suite
+(tx_test and rx_test reach 50 % each, one direction per test).
+
+The testbench avoids `randomize()`, `constraint` and `covergroup` because the
+Starter edition has no verification license; random data comes from `$urandom_range`
+and coverage is counted in the scoreboard.
+
+Next: run more seeds, measure code coverage, and inject bugs into the RTL to confirm the
+checkers catch them.
