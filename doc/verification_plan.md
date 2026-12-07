@@ -48,4 +48,4 @@ environment), tests in `testcase/` selected with `+TESTNAME`.
 | --- | --- |
 | Changing BAUD_DIV during a frame | Spec says change only while idle; add a test if the rule is relaxed |
 | Event and W1C in the same cycle | Needs cycle-exact stimulus; candidate for an assertion |
-| Code coverage | Not available in the Starter edition on the course server |
+| Code coverage | Not measured yet; try `vlog +cover` on the course server |
